@@ -1,84 +1,138 @@
-/**
-* Задача 1
-* Создать функцию вычисления квадрата числа, без использования встроенной функции
-*/
-
-/**
-* Задача 2
-* Создать функцию, которая определяет наибольшее значение из двух чисел, без использования встроенной функции
-*/
-
-/**
-* Задача 3
-* Создать фнкцию,которая приимает в аргументе массив, определяет максимальный элемент и возвращает его
-*/
-
-/**
-* Задача 4
-* Создать функцию, которая вычисляет площадь круга или квадрата, по заданным парамерам
-*
-*/
-
-/**
-* Задача 5
-* Создать функцию, которая определяет длину ассоциативного массива
-*/
-
 <?php
-// 1 задача
-function fun($a) {
-    echo '1 задача: ',$a * $a . "\n";
-}
-fun(5);
 
-// 2 задача
-
-function fun2($a, $b)
+// класс Человек
+class Person
 {
-    if ($a > $b){
-        echo '2 задача: ',$a . "\n";
-    } else {
-        echo $b;
+    public $name;
+    public $hp = 100;
+    public $shizn = true;
+
+    public function __construct($name)
+    {
+        $this->name = $name;
     }
 
+    // урон
+    public function takeDamage($damage)
+    {
+        $this->hp -= $damage;
+        if ($this->hp <= 0) {
+            $this->hp = 0;
+            $this->shizn = false;
+        }
+    }
+
+    public function ydar($om)
+    {
+        if ($this->shizn) {
+            $this->hp += $om;
+            if ($this->hp > 100) {
+                $this->hp = 100;
+            }
+        }
+    }
 }
 
-fun2(5,3);
+// Житель
+class Jitel extends Person {}
 
-// 3 задача
-//Создать фнкцию,которая приимает в аргументе массив,
-// определяет максимальный элемент и возвращает его
-$array = [1,2,3,4,5];
-
-function fun3($a)
+// Воин
+class Wardon extends Person
 {
-    echo '3 задача: ',max($a) . "\n";
-}
-fun3($array);
+    public $damage = 10;
 
-// 4 задача
-function fun4($diameter, $pi)
+    public function attacks($target)
+    {
+        if ($this->shizn && $target->shizn) {
+            $target->takeDamage($this->damage);
+        }
+    }
+}
+
+// Лекарь
+class Laker extends Person
 {
-    $arr = $diameter * $pi;
-    echo '4 задача: ',$arr . "\n";
+    public function hal($patient)
+    {
+        if ($this->shizn && $patient->shizn) {
+            $patient->ydar(5);
+        }
+    }
 }
 
-fun4(3,5);
+$villager1 = new Jitel("Петя");           // житель первой деревни
+$warrior1 = new Wardon("Степан");         // воин первой деревни
+$laker1 = new Laker("Федор");             // лекарь первой деревни
 
-// 5 задача
+$villager2 = new Jitel("Антон");          // житель второй деревни
+$warrior2 = new Wardon("Николай");        // воин второй деревни
+$laker2 = new Laker("Елена");             // лекарь второй деревни
 
-$color = array(
-    "white" => "белый",
-    "black" => "черный",
-    "red" => "красный",
-    "green" => "зеленый",
-    "blue" => "синий"
-);
+while (true) {
 
-function fun5($color)
-{
-    echo '5 задача: ',count($color) . "\n";
+    if (rand(0, 1) == 0) {
+        // Первая деревня наносит удар
+        $warrior1->attacks($villager2);
+        echo "Степан нанес удар Антону.\n";
+    } else {
+        // Вторая деревня наносит удар
+        $warrior2->attacks($villager1);
+        echo "Николай нанес удар Пете.\n";
+    }
+
+    $laker1->hal($villager1);
+    echo "Федор оказал помощь Пете.\n";
+
+    $laker2->hal($villager2);
+    echo "Елена оказала помощь Антону.\n";
+
+    // Проверка условий победы
+    if (!$villager1->shizn && !$warrior1->shizn) {
+        echo "Первая деревня разгромлена.\n";
+        break;
+    }
+
+    if (!$villager2->shizn && !$warrior2->shizn) {
+        echo "Вторая деревня разгромлена.\n";
+        break;
+    }
+
+    sleep(1);
 }
-fun5($color);
+
 ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
